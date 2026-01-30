@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全能可爱便签</title>
+    <title>可爱便签工坊</title>
     <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -11,12 +11,12 @@
             --main-color: #aed581;
             --text-color: #33691e;
             --inner-pattern: none;
-            --outer-pattern: none;
+            --outer-pattern: radial-gradient(rgba(255,255,255,0.35) 20%, transparent 20%);
         }
 
         body {
-            background-color: #f5f5f5;
-            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -25,89 +25,92 @@
         }
 
         h1 {
-            font-family: 'ZCOOL KuaiLe', cursive;
-            color: #555;
-            margin-bottom: 20px;
+	font-family: 'ZCOOL KuaiLe', cursive;
+	color: #444;
+	margin-bottom: 25px;
+	text-shadow: 2px 2px 0 white;
+	font-size: 23px;
         }
 
         .controls {
             background: white;
-            padding: 20px;
-            border-radius: 15px;
+            padding: 25px;
+            border-radius: 20px;
             width: 100%;
-            max-width: 450px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
+            max-width: 480px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
         }
 
-        .control-group { margin-bottom: 18px; }
-        .label { font-size: 14px; color: #888; margin-bottom: 10px; display: block; font-weight: bold; }
+        .control-group { margin-bottom: 20px; }
+        .label { font-size: 15px; color: #666; margin-bottom: 12px; display: block; font-weight: 600; }
 
         .color-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            padding: 5px 0;
         }
 
         .color-btn {
-            width: 35px;
-            height: 35px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             cursor: pointer;
-            border: 2px solid transparent;
-            transition: transform 0.2s;
-            flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 3px solid transparent;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
         }
 
         .color-btn.active { 
-            border-color: #333; 
-            transform: scale(1.1); 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-color: #fff;
+            outline: 2px solid #555;
+            transform: scale(1.15);
         }
 
         .style-btns { display: flex; gap: 10px; }
         .style-btn {
             flex: 1;
-            padding: 8px;
-            border: 1px solid #ddd;
-            background: #fff;
-            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid #eee;
+            background: #fafafa;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 13px;
-            color: #666;
+            font-size: 14px;
+            color: #777;
+            transition: all 0.2s;
         }
 
         .style-btn.active {
             background-color: var(--main-color);
             color: white;
             border-color: var(--main-color);
-            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
         textarea {
             width: 100%;
-            height: 60px;
+            height: 80px;
             border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 8px;
+            border-radius: 12px;
+            padding: 12px;
             font-family: 'Ma Shan Zheng', cursive;
-            font-size: 16px;
+            font-size: 18px;
             resize: none;
+            outline: none;
             box-sizing: border-box;
+            transition: border 0.3s;
         }
+        textarea:focus { border-color: var(--main-color); }
 
-        #capture-wrapper { padding: 20px; background: transparent; }
+        #capture-wrapper { padding: 10px; background: transparent; }
 
         .canvas-card {
             width: 360px;
             height: 360px;
             background-color: var(--main-color);
             position: relative;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
             overflow: hidden;
-            /* 斜式交错背景核心逻辑 */
             background-image: var(--outer-pattern), var(--outer-pattern);
             background-position: 0 0, 30px 30px; 
             background-size: 60px 60px; 
@@ -117,11 +120,11 @@
         }
 
         .note-paper {
-            width: 88%;
-            height: 82%;
+            width: 86%;
+            height: 86%;
             background-color: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             position: relative;
             padding: 25px;
             box-sizing: border-box;
@@ -133,53 +136,53 @@
             font-family: 'Ma Shan Zheng', cursive;
             color: var(--text-color);
             font-size: 26px;
-            line-height: 1.5;
+            line-height: 1.6;
             width: 100%;
             height: 100%;
             word-wrap: break-word;
             white-space: pre-wrap;
             z-index: 10;
             position: relative;
+            overflow: hidden;
         }
 
         .character-img {
             position: absolute;
-            bottom: 12px;
-            right: 12px;
-            width: 85px;
+            bottom: 15px;
+            right: 15px;
+            width: 90px;
             height: auto;
             z-index: 20;
             mix-blend-mode: multiply; 
         }
 
         .btn-download {
-            background: #333;
+            background: #444;
             color: white;
             border: none;
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-size: 16px;
+            padding: 15px;
+            border-radius: 35px;
+            font-size: 18px;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 15px;
             width: 100%;
             font-family: 'ZCOOL KuaiLe', cursive;
+            transition: background 0.3s;
         }
+        .btn-download:hover { background: #000; }
     </style>
 </head>
 <body>
-
-    <h1>✨ 定制你的可爱便签 ✨</h1>
-
-    <div class="controls">
+<h1><strong>✨ 定制你的可爱便签 ✨</strong></h1>
+<div class="controls">
         <div class="control-group">
             <span class="label">1. 选择主题色</span>
             <div class="color-grid" id="color-grid"></div>
-        </div>
+  </div>
 
         <div class="control-group">
             <span class="label">2. 底部图案</span>
             <div class="style-btns">
-                <button class="style-btn active" onclick="setBgPattern('dot', this)">圆点</button>
                 <button class="style-btn" onclick="setBgPattern('star', this)">星星</button>
                 <button class="style-btn" onclick="setBgPattern('heart', this)">爱心</button>
             </div>
@@ -196,27 +199,26 @@
 
         <div class="control-group">
             <span class="label">4. 内容编辑</span>
-            <textarea id="input-text" placeholder="输入文字...">妈妈，我出门了</textarea>
-            <div style="margin-top:10px; background:#f9f9f9; padding:8px; border-radius:8px; display:flex; align-items:center; justify-content:space-between;">
-                <span style="font-size:12px; color:#666;">更换贴纸：</span>
-                <input type="file" id="img-upload" accept="image/*" style="font-size:12px; width:150px;">
+            <textarea id="input-text" placeholder="输入文字...">在这里写下你的心情...</textarea>
+            <div style="margin-top:12px; background:#f5f5f5; padding:10px; border-radius:10px; display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:12px; color:#777;">更换贴纸：</span>
+                <input type="file" id="img-upload" accept="image/*" style="font-size:12px; width:160px;">
             </div>
         </div>
         
-        <button class="btn-download" onclick="downloadNote()">📸 生成并保存图片</button>
-    </div>
+        <button class="btn-download" onclick="downloadNote()">📸 保存高清图片</button>
+</div>
 
     <div id="capture-wrapper">
         <div class="canvas-card" id="canvas-card">
             <div class="note-paper">
-                <div class="note-text" id="display-text">妈妈，我出门了</div>
+                <div class="note-text" id="display-text">在这里写下你的心情...</div>
                 <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" alt="Character" class="character-img" id="char-img">
             </div>
         </div>
     </div>
 
-    <script>
-        // 核心修正：只有 9 个精选颜色，去掉了冗余项
+<script>
         const colors = [
             { main: '#aed581', text: '#33691e' },
             { main: '#ffab91', text: '#bf360c' },
@@ -265,10 +267,11 @@
 
         function updateBgPatternVar() {
             let patternCSS = '';
-            const opacity = 0.35; // 控制图案通透度
+            const opacity = 0.35;
             
             if (currentBgType === 'dot') {
-                patternCSS = `radial-gradient(rgba(255,255,255,${opacity}) 15%, transparent 15%)`;
+                // 修改点：使用更标准的 radial-gradient 写法
+                patternCSS = `radial-gradient(circle, rgba(255,255,255,${opacity}) 20%, transparent 20%)`;
             } else if (currentBgType === 'star') {
                 const starSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><path fill='rgba(255,255,255,${opacity})' d='M30 15l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z'/></svg>`;
                 patternCSS = `url("data:image/svg+xml,${encodeURIComponent(starSvg)}")`;
@@ -290,11 +293,11 @@
             let innerCSS = 'none';
             const paper = document.querySelector('.note-paper');
             if (currentInnerType === 'grid') {
-                innerCSS = `linear-gradient(90deg, transparent 95%, rgba(0,0,0,0.03) 95%), linear-gradient(transparent 95%, rgba(0,0,0,0.03) 95%)`;
+                innerCSS = `linear-gradient(90deg, transparent 94%, rgba(0,0,0,0.03) 94%), linear-gradient(transparent 94%, rgba(0,0,0,0.03) 94%)`;
                 paper.style.backgroundSize = '20px 20px';
             } else if (currentInnerType === 'drop') {
                 const dropColor = currentColor.main.replace('#', '%23');
-                const dropSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='60' viewBox='0 0 24 24'><path fill='${dropColor}' fill-opacity='0.12' d='M12 2c0 0-7 9.07-7 13.07C5 19.49 8.13 22 12 22s7-2.51 7-6.93C19 11.07 12 2 12 2z'/></svg>`;
+                const dropSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='60' viewBox='0 0 24 24'><path fill='${dropColor}' fill-opacity='0.1' d='M12 2c0 0-7 9.07-7 13.07C5 19.49 8.13 22 12 22s7-2.51 7-6.93C19 11.07 12 2 12 2z'/></svg>`;
                 innerCSS = `url("data:image/svg+xml,${dropSvg}")`;
                 paper.style.backgroundSize = '40px 60px';
             } else {
@@ -305,7 +308,7 @@
 
         const textarea = document.getElementById('input-text');
         const displayText = document.getElementById('display-text');
-        textarea.addEventListener('input', () => { displayText.innerText = textarea.value || "请输入文字..."; });
+        textarea.addEventListener('input', () => { displayText.innerText = textarea.value || "在这里写下你的心情..."; });
 
         document.getElementById('img-upload').addEventListener('change', function(e) {
             const file = e.target.files[0];
@@ -318,18 +321,24 @@
 
         function downloadNote() {
             const card = document.getElementById('canvas-card');
+            // 增加 logging 确保调用成功
+            console.log("准备生成图片...");
             html2canvas(card, { 
                 scale: 3, 
                 useCORS: true,
+                allowTaint: true,
                 backgroundColor: null 
             }).then(canvas => {
                 const link = document.createElement('a');
-                link.download = `note_${Date.now()}.png`;
+                link.download = `CuteNote_${Date.now()}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
+            }).catch(err => {
+                console.error("生成失败:", err);
             });
         }
 
+        // 初始化
         updateEverything();
     </script>
 </body>
